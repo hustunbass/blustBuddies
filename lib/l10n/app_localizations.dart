@@ -881,8 +881,128 @@ abstract class AppLocalizations {
   /// No description provided for @worldStory9.
   ///
   /// In en, this message translates to:
-  /// **'The final stretch. Become the Boom Pals legend!'**
+  /// **'The robot army is cracking. But their leader is still out there!'**
   String get worldStory9;
+
+  /// No description provided for @worldStory10.
+  ///
+  /// In en, this message translates to:
+  /// **'A new season begins. The robots rebuilt their arenas, bigger than before.'**
+  String get worldStory10;
+
+  /// No description provided for @worldStory11.
+  ///
+  /// In en, this message translates to:
+  /// **'Vines swallow the old ruins. Something metal rustles in the leaves.'**
+  String get worldStory11;
+
+  /// No description provided for @worldStory12.
+  ///
+  /// In en, this message translates to:
+  /// **'A sandstorm hides the exits. Trust your bombs, not your eyes.'**
+  String get worldStory12;
+
+  /// No description provided for @worldStory13.
+  ///
+  /// In en, this message translates to:
+  /// **'Blizzards roar over the peak. The robots just got faster.'**
+  String get worldStory13;
+
+  /// No description provided for @worldStory14.
+  ///
+  /// In en, this message translates to:
+  /// **'The forge never cooled down. Sparks fly in every corridor.'**
+  String get worldStory14;
+
+  /// No description provided for @worldStory15.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunken corridors, flickering lights. The robots lurk in the dark.'**
+  String get worldStory15;
+
+  /// No description provided for @worldStory16.
+  ///
+  /// In en, this message translates to:
+  /// **'The station drifts without gravity. Bombs still go boom.'**
+  String get worldStory16;
+
+  /// No description provided for @worldStory17.
+  ///
+  /// In en, this message translates to:
+  /// **'Neon signs flicker back to life. The robots have been practicing.'**
+  String get worldStory17;
+
+  /// No description provided for @worldStory18.
+  ///
+  /// In en, this message translates to:
+  /// **'The pals split up to search the jungle. Stay sharp, they are close.'**
+  String get worldStory18;
+
+  /// No description provided for @worldStory19.
+  ///
+  /// In en, this message translates to:
+  /// **'Halfway through the dunes, the robots call for reinforcements.'**
+  String get worldStory19;
+
+  /// No description provided for @worldStory20.
+  ///
+  /// In en, this message translates to:
+  /// **'The ice is thin, the crowd is big. Every bomb counts.'**
+  String get worldStory20;
+
+  /// No description provided for @worldStory21.
+  ///
+  /// In en, this message translates to:
+  /// **'Lava rivers cut the arena in two. Choose your path wisely.'**
+  String get worldStory21;
+
+  /// No description provided for @worldStory22.
+  ///
+  /// In en, this message translates to:
+  /// **'The deep is silent, until the robots wake up.'**
+  String get worldStory22;
+
+  /// No description provided for @worldStory23.
+  ///
+  /// In en, this message translates to:
+  /// **'Alarms ring across the station. The robots know you are coming.'**
+  String get worldStory23;
+
+  /// No description provided for @worldStory24.
+  ///
+  /// In en, this message translates to:
+  /// **'A glowing arena full of tricks. Only the quickest pals survive.'**
+  String get worldStory24;
+
+  /// No description provided for @worldStory25.
+  ///
+  /// In en, this message translates to:
+  /// **'Roots and rust. The jungle belongs to the robots now.'**
+  String get worldStory25;
+
+  /// No description provided for @worldStory26.
+  ///
+  /// In en, this message translates to:
+  /// **'The desert wind carries the hum of a thousand engines.'**
+  String get worldStory26;
+
+  /// No description provided for @worldStory27.
+  ///
+  /// In en, this message translates to:
+  /// **'The frozen peak again. The robots are ready for you.'**
+  String get worldStory27;
+
+  /// No description provided for @worldStory28.
+  ///
+  /// In en, this message translates to:
+  /// **'The forge roars one last time. The end is near!'**
+  String get worldStory28;
+
+  /// No description provided for @worldStory29.
+  ///
+  /// In en, this message translates to:
+  /// **'The final stretch. Become the Boom Pals legend!'**
+  String get worldStory29;
 
   /// No description provided for @achievementUnlocked.
   ///
@@ -1027,6 +1147,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Everyone plays the same arena today.'**
   String get dailyArenaHint;
+
+  /// No description provided for @arenaClosing.
+  ///
+  /// In en, this message translates to:
+  /// **'Arena is closing in!'**
+  String get arenaClosing;
 
   /// No description provided for @wardrobeHat.
   ///

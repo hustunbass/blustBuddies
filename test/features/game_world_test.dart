@@ -1,6 +1,7 @@
 import 'package:blast_buddies/core/combat/powerups.dart';
 import 'package:blast_buddies/core/grid/grid_model.dart';
 import 'package:blast_buddies/core/grid/grid_pos.dart';
+import 'package:blast_buddies/core/grid/map_generator.dart';
 import 'package:blast_buddies/features/game/logic/entities.dart';
 import 'package:blast_buddies/features/game/logic/game_world.dart';
 import 'package:blast_buddies/features/game/logic/level_config.dart';
@@ -286,14 +287,21 @@ void main() {
     });
 
     test('level configs get harder and there are at least 10', () {
-      expect(LevelConfig.totalLevels, greaterThanOrEqualTo(100));
+      expect(LevelConfig.totalLevels, greaterThanOrEqualTo(300));
       var prev = 0.0;
       for (var l = 1; l <= LevelConfig.totalLevels; l++) {
         final c = LevelConfig.forLevel(l);
         expect(c.enemySpeedScale, greaterThan(prev));
-        expect(c.enemyCount, lessThanOrEqualTo(10));
+        expect(c.enemyCount, lessThanOrEqualTo(12));
+        expect(c.blockDensity, lessThanOrEqualTo(0.85));
+        expect(c.timeLimit, greaterThanOrEqualTo(120));
         prev = c.enemySpeedScale;
       }
+      // The original 100 levels keep their curve.
+      expect(LevelConfig.forLevel(100).enemyCount, 10);
+      expect(LevelConfig.forLevel(100).timeLimit, 150 + 60);
+      expect(LevelConfig.forLevel(100).bossHp, 6);
+      expect(LevelConfig.forLevel(300).bossHp, 8);
       expect(LevelConfig.forLevel(1).enemies[EnemyType.chaser], 0);
       expect(LevelConfig.forLevel(100).enemies[EnemyType.chaser], greaterThan(0));
       expect(LevelConfig.forLevel(100).enemies[EnemyType.speedster], greaterThan(0));
@@ -305,9 +313,129 @@ void main() {
       expect(w.enemies.map((e) => e.type).toSet().length, 3);
       expect(w.status, WorldStatus.playing);
     });
+
+    test('every late level (101..300) builds a world with all its enemies', () {
+      for (var l = 101; l <= LevelConfig.totalLevels; l++) {
+        final w = GameWorld.story(level: l, seed: l);
+        expect(w.enemies.length, LevelConfig.forLevel(l).enemyCount, reason: 'level $l');
+        expect(w.status, WorldStatus.playing);
+      }
+    });
   });
 
   group('battle', () {
+    test('sudden death leaves only the centre before time runs out on all layouts', () {
+      const centre = GridPos(GridModel.cols ~/ 2, GridModel.rows ~/ 2);
+      final layouts = <MapLayout>{};
+      for (var seed = 0; seed < 100 && layouts.length < MapLayout.values.length; seed++) {
+        final w = GameWorld.battle(humans: 2, bots: 0, seed: seed);
+        if (!layouts.add(w.layout)) continue;
+        w.timeLeft = GameWorld.suddenDeathAt;
+        for (final p in w.players) {
+          p
+            ..x = centre.x + .5
+            ..y = centre.y + .5;
+        }
+
+        run(w, 19.5);
+        expect(w.status, WorldStatus.playing, reason: '${w.layout}: time remains');
+        expect(w.timeLeft, greaterThan(0));
+        for (var y = 1; y < GridModel.rows - 1; y++) {
+          for (var x = 1; x < GridModel.cols - 1; x++) {
+            expect(w.grid.typeAt(x, y), GridPos(x, y) == centre ? CellType.empty : CellType.wall,
+                reason: '${w.layout}: cell ($x, $y)');
+          }
+        }
+        run(w, 1);
+        expect(w.status, WorldStatus.battleOver);
+        expect(w.winnerTeam, isNull);
+      }
+      expect(layouts, MapLayout.values.toSet());
+    });
+
+    test('sudden death closes an entirely open board around a previously blocked centre', () {
+      const centre = GridPos(GridModel.cols ~/ 2, GridModel.rows ~/ 2);
+      final grid = GridModel()..setType(centre.x, centre.y, CellType.wall);
+      final w = GameWorld.custom(
+        grid: grid,
+        mode: GameMode.battle,
+        timeLeft: GameWorld.suddenDeathAt,
+        players: [
+          Player(id: 0, spawn: centre),
+          Player(id: 1, spawn: centre),
+        ],
+      );
+      run(w, 19.5);
+      expect(w.status, WorldStatus.playing);
+      expect(w.upcomingClosures(1), isEmpty);
+      for (var y = 1; y < GridModel.rows - 1; y++) {
+        for (var x = 1; x < GridModel.cols - 1; x++) {
+          expect(w.grid.typeAt(x, y), GridPos(x, y) == centre ? CellType.empty : CellType.wall);
+        }
+      }
+    });
+
+    test('sudden death: the arena closes in and crushes a player who stays put', () {
+      final w = GameWorld.custom(
+        grid: arena(),
+        mode: GameMode.battle,
+        timeLeft: GameWorld.suddenDeathAt + 3,
+        players: [
+          Player(id: 0, spawn: const GridPos(1, 1), lives: 3),
+          Player(id: 1, spawn: const GridPos(6, 5), lives: 1),
+        ],
+      );
+      run(w, 2.9);
+      expect(w.suddenDeath, isFalse);
+      expect(w.grid.typeAt(1, 1), CellType.empty);
+      run(w, 10);
+      expect(w.suddenDeath, isTrue);
+      expect(w.players[0].alive, isFalse, reason: 'corner is closed first, extra lives do not help');
+      expect(w.players[1].alive, isTrue);
+      expect(w.status, WorldStatus.battleOver);
+      expect(w.winnerId, 1);
+    });
+
+    test('sudden death ends as a draw if the last players are crushed together', () {
+      final w = GameWorld.custom(
+        grid: arena(),
+        mode: GameMode.battle,
+        timeLeft: GameWorld.suddenDeathAt + 0.1,
+        players: [
+          Player(id: 0, spawn: const GridPos(1, 1)),
+          Player(id: 1, spawn: const GridPos(1, 1)),
+        ],
+      );
+      run(w, 5);
+      expect(w.status, WorldStatus.battleOver);
+      expect(w.winnerTeam, isNull);
+      expect(w.winnerId, isNull);
+      expect(w.grid.typeAt(1, 1), CellType.wall);
+    });
+
+    test('closing cells cancel bombs and pickups on them', () {
+      final w = GameWorld.custom(
+        grid: arena(),
+        mode: GameMode.battle,
+        timeLeft: GameWorld.suddenDeathAt,
+        players: [
+          Player(id: 0, spawn: const GridPos(6, 5)),
+          Player(id: 1, spawn: const GridPos(7, 5)),
+        ],
+      );
+      w.powerUps[const GridPos(1, 1)] = PowerUpType.values.first;
+      final next = w.upcomingClosures(1).first;
+      expect(next, const GridPos(1, 1));
+      run(w, 2);
+      expect(w.powerUps.containsKey(const GridPos(1, 1)), isFalse);
+      expect(w.grid.typeAt(1, 1), CellType.wall);
+    });
+
+    test('story levels never close in', () {
+      final w = world();
+      w.timeLeft = 5;
+      expect(w.suddenDeath, isFalse);
+    });
     test('last survivor wins', () {
       final w = world(
         mode: GameMode.battle,

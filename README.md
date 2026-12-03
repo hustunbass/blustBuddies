@@ -2,7 +2,7 @@
 
 A colourful, original arcade maze-bomber for iOS and Android built with
 **Flutter + Flame**. Round "pal" robots, crates, chain explosions, power-ups,
-100 story levels in 10 worlds, Battle mode against bots and online matches for
+300 story levels in 30 worlds, Battle mode against bots and online matches for
 up to 7 players.
 
 > All art is drawn in code and all characters are original. No assets,
@@ -46,7 +46,7 @@ Regenerate generated assets:
 
 **Story**
 
-* 100 levels in 10 worlds with a gentle difficulty curve, a time limit per
+* 300 levels in 30 worlds with a gentle difficulty curve, a time limit per
   level and **3-star ratings**.
 * Story uses **lives**: 5 at most, one regenerates every 30 minutes, a life can
   be bought for 60 coins or earned by watching a rewarded ad.
@@ -172,10 +172,13 @@ any time, which ends running rooms. For no sleep and steadier latency, switch
 the service to a paid plan or use [fly.toml](fly.toml) on Fly.io
 (`fly deploy --ha=false`, paid).
 
-**Redeploy the server whenever `lib/net/` changes.** Clients talk to
+**Redeploy the server whenever online simulation or `lib/net/` changes.** Clients talk to
 the hosted server, so a new app build and the server must match. Reconnecting
 needs the new server; against an older server the client simply behaves as
-before (no reconnect).
+before (no reconnect). In particular, arena closing is controlled by the server
+and only activates after the updated server is deployed. In the last 20 seconds
+of a battle, walls close inward until only the central cell remains; a match can
+still end earlier or in a draw when time runs out.
 
 Local run (testing):
 

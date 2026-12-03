@@ -90,6 +90,7 @@ class WorldPainter {
       _drawBomb(canvas, b);
     }
     _drawFlames(canvas, w);
+    if (w.suddenDeath) _drawClosingWarning(canvas);
     for (final e in w.enemies) {
       if (e.alive) _drawEnemy(canvas, e);
     }
@@ -302,6 +303,33 @@ class WorldPainter {
     canvas.drawLine(c.translate(.1, -.28), c.translate(.2, -.38), _stroke);
     _fill.color = (_t * 12).floor().isEven ? const Color(0xFFFFEE58) : const Color(0xFFFF7043);
     canvas.drawCircle(c.translate(.22, -.4), .07, _fill);
+  }
+
+  /// Shown while the arena closes in (battle's last seconds).
+  String? warning;
+
+  TextPainter? _warningPainter;
+  String? _warningKey;
+
+  void _drawClosingWarning(Canvas canvas) {
+    final pulse = (sin(_t * 12) + 1) / 2;
+    final text = warning;
+    if (text == null) return;
+    if (_warningKey != text) {
+      _warningKey = text;
+      _warningPainter = _label(text.toUpperCase(), .34, FontWeight.w900, const Color(0xFFFF5252), spacing: .05);
+    }
+    final p = _warningPainter!;
+    final tw = p.width / _textScale, th = p.height / _textScale;
+    final box = Rect.fromLTWH((GridModel.cols - tw) / 2 - .3, .2, tw + .6, th + .16);
+    _fill.color = Color.fromRGBO(20, 26, 48, .7 + .1 * pulse);
+    canvas
+      ..drawRRect(RRect.fromRectAndRadius(box, const Radius.circular(.2)), _fill)
+      ..save()
+      ..translate(box.left + .3, box.top + .08)
+      ..scale(1 / _textScale);
+    p.paint(canvas, Offset.zero);
+    canvas.restore();
   }
 
   void _drawFlames(Canvas canvas, GameWorld w) {

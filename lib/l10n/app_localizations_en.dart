@@ -448,7 +448,85 @@ class AppLocalizationsEn extends AppLocalizations {
   String get worldStory8 => 'The dunes shift, the robots multiply.';
 
   @override
-  String get worldStory9 => 'The final stretch. Become the Boom Pals legend!';
+  String get worldStory9 =>
+      'The robot army is cracking. But their leader is still out there!';
+
+  @override
+  String get worldStory10 =>
+      'A new season begins. The robots rebuilt their arenas, bigger than before.';
+
+  @override
+  String get worldStory11 =>
+      'Vines swallow the old ruins. Something metal rustles in the leaves.';
+
+  @override
+  String get worldStory12 =>
+      'A sandstorm hides the exits. Trust your bombs, not your eyes.';
+
+  @override
+  String get worldStory13 =>
+      'Blizzards roar over the peak. The robots just got faster.';
+
+  @override
+  String get worldStory14 =>
+      'The forge never cooled down. Sparks fly in every corridor.';
+
+  @override
+  String get worldStory15 =>
+      'Sunken corridors, flickering lights. The robots lurk in the dark.';
+
+  @override
+  String get worldStory16 =>
+      'The station drifts without gravity. Bombs still go boom.';
+
+  @override
+  String get worldStory17 =>
+      'Neon signs flicker back to life. The robots have been practicing.';
+
+  @override
+  String get worldStory18 =>
+      'The pals split up to search the jungle. Stay sharp, they are close.';
+
+  @override
+  String get worldStory19 =>
+      'Halfway through the dunes, the robots call for reinforcements.';
+
+  @override
+  String get worldStory20 =>
+      'The ice is thin, the crowd is big. Every bomb counts.';
+
+  @override
+  String get worldStory21 =>
+      'Lava rivers cut the arena in two. Choose your path wisely.';
+
+  @override
+  String get worldStory22 => 'The deep is silent, until the robots wake up.';
+
+  @override
+  String get worldStory23 =>
+      'Alarms ring across the station. The robots know you are coming.';
+
+  @override
+  String get worldStory24 =>
+      'A glowing arena full of tricks. Only the quickest pals survive.';
+
+  @override
+  String get worldStory25 =>
+      'Roots and rust. The jungle belongs to the robots now.';
+
+  @override
+  String get worldStory26 =>
+      'The desert wind carries the hum of a thousand engines.';
+
+  @override
+  String get worldStory27 =>
+      'The frozen peak again. The robots are ready for you.';
+
+  @override
+  String get worldStory28 => 'The forge roars one last time. The end is near!';
+
+  @override
+  String get worldStory29 => 'The final stretch. Become the Boom Pals legend!';
 
   @override
   String achievementUnlocked(String name) {
@@ -528,6 +606,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dailyArenaHint => 'Everyone plays the same arena today.';
+
+  @override
+  String get arenaClosing => 'Arena is closing in!';
 
   @override
   String get wardrobeHat => 'Hat';

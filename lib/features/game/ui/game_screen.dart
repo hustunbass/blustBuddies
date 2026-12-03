@@ -67,6 +67,7 @@ class _GameScreenState extends ConsumerState<GameScreen> with WidgetsBindingObse
     );
     final w = game.sim;
     final map = Names.map(l, w.themeId);
+    game.painter.warning = l.arenaClosing;
     if (_battle) {
       game.painter.title = widget.args.daily ? l.dailyArena : map;
       game.painter.subtitle = widget.args.daily ? map : null;

@@ -18,7 +18,8 @@ import 'package:flutter_test/flutter_test.dart';
       w.tick(1 / 60);
       time += 1 / 60;
       for (final e in w.drainEvents()) {
-        if (e.type == GameEventType.playerHit && e.id == 0) humanDead = true;
+        // Being crushed by the closing arena is not being hunted by a bot.
+        if (e.type == GameEventType.playerHit && e.id == 0 && !w.suddenDeath) humanDead = true;
       }
     }
     n++;

@@ -25,6 +25,7 @@ Map<String, dynamic> encodeSnapshot(GameWorld w, List<GameEvent> events, {double
     if (serverTime != null) 'n': (serverTime * 1000).round(),
     'tl': _c(w.timeLeft),
     'st': w.status.index,
+    'sd': w.suddenDeath,
     if (w.winnerId != null) 'w': w.winnerId,
     if (w.winnerTeam != null) 'wt': w.winnerTeam,
     'g': grid.toString(),
@@ -70,6 +71,7 @@ void applySnapshot(GameWorld w, Map<String, dynamic> m) {
   w
     ..timeLeft = _d(m['tl'])
     ..status = WorldStatus.values[m['st'] as int]
+    ..serverSuddenDeath = m['sd'] == true
     ..winnerId = m['w'] as int?
     ..winnerTeam = m['wt'] as int?;
 

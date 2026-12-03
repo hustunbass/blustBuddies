@@ -17,18 +17,38 @@ class Names {
       };
 
   /// Story blurb of world [w] (0-based).
-  static String story(AppLocalizations l, int w) => switch (w % 10) {
-        0 => l.worldStory0,
-        1 => l.worldStory1,
-        2 => l.worldStory2,
-        3 => l.worldStory3,
-        4 => l.worldStory4,
-        5 => l.worldStory5,
-        6 => l.worldStory6,
-        7 => l.worldStory7,
-        8 => l.worldStory8,
-        _ => l.worldStory9,
-      };
+  static String story(AppLocalizations l, int w) => [
+        l.worldStory0,
+        l.worldStory1,
+        l.worldStory2,
+        l.worldStory3,
+        l.worldStory4,
+        l.worldStory5,
+        l.worldStory6,
+        l.worldStory7,
+        l.worldStory8,
+        l.worldStory9,
+        l.worldStory10,
+        l.worldStory11,
+        l.worldStory12,
+        l.worldStory13,
+        l.worldStory14,
+        l.worldStory15,
+        l.worldStory16,
+        l.worldStory17,
+        l.worldStory18,
+        l.worldStory19,
+        l.worldStory20,
+        l.worldStory21,
+        l.worldStory22,
+        l.worldStory23,
+        l.worldStory24,
+        l.worldStory25,
+        l.worldStory26,
+        l.worldStory27,
+        l.worldStory28,
+        l.worldStory29,
+      ][w % 30];
 
   /// Hat name.
   static String hat(AppLocalizations l, int i) => [

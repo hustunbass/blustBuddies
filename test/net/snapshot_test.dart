@@ -39,6 +39,46 @@ void main() {
     expect(client.drainEvents().map((e) => e.type), events.map((e) => e.type));
   });
 
+  test('closing warning follows the server, including older servers', () {
+    final server = GameWorld.battle(humans: 2, bots: 0);
+    final client = GameWorld.battle(humans: 2, bots: 0);
+    server.timeLeft = 19;
+
+    final snapshot = encodeSnapshot(server, []);
+    applySnapshot(client, snapshot);
+    expect(client.suddenDeath, isTrue);
+
+    snapshot.remove('sd');
+    applySnapshot(client, snapshot);
+    expect(client.suddenDeath, isFalse);
+
+    server.timeLeft = 21;
+    applySnapshot(client, encodeSnapshot(server, []));
+    expect(client.suddenDeath, isFalse);
+  });
+
+  test('server closing walls are reflected in client snapshots', () {
+    final server = GameWorld.battle(humans: 2, bots: 0, seed: 11);
+    final client = GameWorld.battle(humans: 2, bots: 0, seed: 11);
+    server.players[0]
+      ..x = 5.5
+      ..y = 5.5;
+    server.players[1]
+      ..x = 7.5
+      ..y = 5.5;
+    server.timeLeft = 20;
+    final cell = server.upcomingClosures(1).first;
+    for (var i = 0; i < 120; i++) {
+      server.tick(1 / 60);
+    }
+
+    applySnapshot(client, encodeSnapshot(server, []));
+    expect(server.grid.typeAt(cell.x, cell.y), CellType.wall);
+    expect(client.grid.typeAt(cell.x, cell.y), CellType.wall);
+    expect(client.suddenDeath, isTrue);
+    expect(client.upcomingClosures(1), server.upcomingClosures(1));
+  });
+
   test('2v2: teammates share a team and the last team standing wins', () {
     final w = GameWorld.battle(humans: 1, bots: 3, seed: 5, teams: true);
     expect(w.teams, isTrue);

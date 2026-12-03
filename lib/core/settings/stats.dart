@@ -60,14 +60,14 @@ const bool invitesEnabled = false;
 
 const _e = AchTier.easy, _m = AchTier.medium, _h = AchTier.hard, _x = AchTier.expert, _l = AchTier.legend;
 
-/// All achievements (113, or 118 with invites), grouped by series, easiest first within a series.
+/// All achievements (121, or 126 with invites), grouped by series, easiest first within a series.
 final List<Achievement> achievements = [
   ..._series('kills', [(1, _e), (10, _e), (50, _m), (100, _m), (250, _h), (500, _h), (1000, _x), (2500, _x), (5000, _l)]),
   ..._series('blocks', [(10, _e), (50, _e), (100, _m), (250, _m), (500, _h), (1000, _h), (2500, _x), (5000, _l)]),
   ..._series('bombs', [(10, _e), (50, _e), (100, _m), (300, _m), (500, _h), (1000, _h), (2500, _x), (5000, _x), (10000, _l)]),
   ..._series('powerups', [(5, _e), (25, _e), (50, _m), (100, _m), (250, _h), (500, _x), (1000, _l)]),
-  ..._series('levels', [(1, _e), (5, _e), (10, _m), (25, _m), (50, _h), (75, _x), (100, _l)]),
-  ..._series('stars', [(3, _e), (10, _e), (30, _m), (60, _m), (100, _h), (150, _h), (200, _x), (250, _x), (300, _l)]),
+  ..._series('levels', [(1, _e), (5, _e), (10, _m), (25, _m), (50, _h), (75, _x), (100, _l), (150, _l), (200, _l), (300, _l)]),
+  ..._series('stars', [(3, _e), (10, _e), (30, _m), (60, _m), (100, _h), (150, _h), (200, _x), (250, _x), (300, _l), (450, _l), (600, _l), (900, _l)]),
   ..._series('perfect', [(1, _e), (5, _m), (10, _m), (25, _h), (50, _h), (75, _x), (100, _l)]),
   ..._series('bosses', [(1, _m), (2, _h), (3, _x), (4, _l)]),
   ..._series('wins', [(1, _e), (5, _e), (10, _m), (25, _m), (50, _h), (100, _x), (250, _l)]),

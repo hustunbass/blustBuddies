@@ -113,7 +113,7 @@ class _OnlineGameViewState extends ConsumerState<OnlineGameView> {
       });
       },
       reducedMotion: MediaQuery.of(context).disableAnimations,
-    );
+    )..painter.warning = AppLocalizations.of(context).arenaClosing;
   }
 
   @override

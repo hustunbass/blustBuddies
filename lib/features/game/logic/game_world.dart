@@ -383,6 +383,7 @@ class GameWorld {
 
     _updateBombs(dt);
     _updateFlames(dt);
+    _updateSuddenDeath(dt);
     for (final e in enemies) {
       if (e.alive) _updateEnemy(e, dt);
     }
@@ -742,6 +743,107 @@ class GameWorld {
     }
   }
 
+  // ------------------------------------------------------------ sudden death
+
+  /// Seconds before the end of a battle at which the arena starts to close in.
+  static const double suddenDeathAt = 20;
+
+  /// Seconds between two closing cells.
+  static const double _closeEvery = 0.18;
+
+  /// Warning time before the first cell closes (negative start of the clock).
+  static const double _closeGrace = 1.5;
+
+  /// Base number of upcoming cells considered dangerous by bots.
+  static const int closeWarning = 4;
+
+  double _closeClock = -_closeGrace;
+  bool _closingStarted = false;
+
+  static const _closingCenter = GridPos(GridModel.cols ~/ 2, GridModel.rows ~/ 2);
+
+  /// Server-reported state for an online replica; null for local simulations.
+  bool? serverSuddenDeath;
+
+  /// Interior cells ordered as a clockwise spiral from the outside in.
+  static final List<GridPos> _spiral = () {
+    final out = <GridPos>[];
+    var x0 = 1, y0 = 1, x1 = GridModel.cols - 2, y1 = GridModel.rows - 2;
+    while (x0 <= x1 && y0 <= y1) {
+      for (var x = x0; x <= x1; x++) {
+        out.add(GridPos(x, y0));
+      }
+      for (var y = y0 + 1; y <= y1; y++) {
+        out.add(GridPos(x1, y));
+      }
+      if (y1 > y0) {
+        for (var x = x1 - 1; x >= x0; x--) {
+          out.add(GridPos(x, y1));
+        }
+      }
+      if (x1 > x0) {
+        for (var y = y1 - 1; y > y0; y--) {
+          out.add(GridPos(x0, y));
+        }
+      }
+      x0++;
+      y0++;
+      x1--;
+      y1--;
+    }
+    return out;
+  }();
+
+  /// True while a battle is in its closing phase: the arena shrinks so that
+  /// players who avoided each other have to meet.
+  bool get suddenDeath =>
+      serverSuddenDeath ?? (mode == GameMode.battle && timeLeft <= suddenDeathAt);
+
+  /// The next [n] cells that will turn into walls, excluding the final cell.
+  List<GridPos> upcomingClosures(int n) {
+    final out = <GridPos>[];
+    for (final c in _spiral) {
+      if (c == _closingCenter || grid.typeAt(c.x, c.y) == CellType.wall) continue;
+      out.add(c);
+      if (out.length >= n) break;
+    }
+    return out;
+  }
+
+  void _updateSuddenDeath(double dt) {
+    if (!suddenDeath) return;
+    if (!_closingStarted) {
+      _closingStarted = true;
+      grid.setType(_closingCenter.x, _closingCenter.y, CellType.empty);
+    }
+    _closeClock += dt;
+    while (_closeClock >= _closeEvery) {
+      _closeClock -= _closeEvery;
+      final next = upcomingClosures(1);
+      if (next.isEmpty) return;
+      _close(next.first);
+    }
+  }
+
+  void _close(GridPos c) {
+    final bomb = bombAt(c.x, c.y);
+    if (bomb != null) {
+      bombs.remove(bomb);
+      players[bomb.ownerId].activeBombs = max(0, players[bomb.ownerId].activeBombs - 1);
+    }
+    powerUps.remove(c);
+    flameTime[c.y * GridModel.cols + c.x] = 0;
+    grid.setType(c.x, c.y, CellType.wall);
+    for (final p in players) {
+      if (!p.alive || !_overlapsCell(p, c.x, c.y)) continue;
+      // Crushed: no shield or extra life helps against a wall.
+      p
+        ..lives = 0
+        ..alive = false;
+      _events.add(GameEvent(GameEventType.playerHit, p.x, p.y, p.id));
+    }
+  }
+
   void _checkEnd() {
     if (mode == GameMode.story) {
       final p = players.first;
@@ -777,6 +879,11 @@ class GameWorld {
     final danger = List<bool>.filled(GridModel.cols * GridModel.rows, false);
     for (var i = 0; i < danger.length; i++) {
       danger[i] = flameTime[i] > 0;
+    }
+    if (suddenDeath) {
+      for (final c in upcomingClosures(closeWarning + 2)) {
+        danger[c.y * GridModel.cols + c.x] = true;
+      }
     }
     for (final b in bombs) {
       for (final c in computeBlast(grid, b.cell, b.range).cells) {

@@ -447,7 +447,80 @@ class AppLocalizationsTr extends AppLocalizations {
   String get worldStory8 => 'Kumullar kayıyor, robotlar çoğalıyor.';
 
   @override
-  String get worldStory9 => 'Son etap. Boom Pals efsanesi ol!';
+  String get worldStory9 =>
+      'Robot ordusu çatırdıyor. Ama liderleri hâlâ ortalarda!';
+
+  @override
+  String get worldStory10 =>
+      'Yeni bir sezon başlıyor. Robotlar arenalarını eskisinden büyük kurdu.';
+
+  @override
+  String get worldStory11 =>
+      'Sarmaşıklar eski harabeleri yutuyor. Yapraklar arasında metal bir hışırtı var.';
+
+  @override
+  String get worldStory12 =>
+      'Kum fırtınası çıkışları gizliyor. Gözüne değil bombalarına güven.';
+
+  @override
+  String get worldStory13 => 'Zirvede tipi uluyor. Robotlar daha da hızlandı.';
+
+  @override
+  String get worldStory14 =>
+      'Demirhane hiç soğumadı. Her koridorda kıvılcımlar uçuşuyor.';
+
+  @override
+  String get worldStory15 =>
+      'Batık koridorlar, titreyen ışıklar. Robotlar karanlıkta pusuda.';
+
+  @override
+  String get worldStory16 =>
+      'İstasyon yerçekimsiz sürükleniyor. Bombalar yine de patlıyor.';
+
+  @override
+  String get worldStory17 =>
+      'Neon tabelalar yeniden yanıyor. Robotlar antrenman yapmış.';
+
+  @override
+  String get worldStory18 =>
+      'Pal\'ler ormanı aramak için ayrıldı. Dikkatli ol, çok yakınlar.';
+
+  @override
+  String get worldStory19 =>
+      'Kumullarda yarı yoldasın, robotlar takviye çağırıyor.';
+
+  @override
+  String get worldStory20 => 'Buz ince, kalabalık büyük. Her bomba önemli.';
+
+  @override
+  String get worldStory21 =>
+      'Lav nehirleri arenayı ikiye bölüyor. Yolunu iyi seç.';
+
+  @override
+  String get worldStory22 => 'Derinler sessiz, robotlar uyanana kadar.';
+
+  @override
+  String get worldStory23 =>
+      'İstasyonda alarmlar çalıyor. Robotlar geldiğini biliyor.';
+
+  @override
+  String get worldStory24 =>
+      'Hileli, parlayan bir arena. Sadece en çevik Pal\'ler hayatta kalır.';
+
+  @override
+  String get worldStory25 => 'Kök ve pas. Orman artık robotların.';
+
+  @override
+  String get worldStory26 => 'Çöl rüzgârı binlerce motorun uğultusunu taşıyor.';
+
+  @override
+  String get worldStory27 => 'Yine buzla kaplı zirve. Robotlar seni bekliyor.';
+
+  @override
+  String get worldStory28 => 'Demirhane son kez kükrüyor. Son yaklaşıyor!';
+
+  @override
+  String get worldStory29 => 'Son etap. Boom Pals efsanesi ol!';
 
   @override
   String achievementUnlocked(String name) {
@@ -526,6 +599,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get dailyArenaHint => 'Bugün herkes aynı arenada oynuyor.';
+
+  @override
+  String get arenaClosing => 'Arena daralıyor!';
 
   @override
   String get wardrobeHat => 'Şapka';
